@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Watermark (archived)</title>
+<meta name="description" content="Watermark was a Ring app: when a Ring flood sensor fires, a Ring camera records the water and the homeowner gets an evidence pack their insurer can use. The live demo is retired; the video, images and code are here.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:opsz,wght@10..72,600;10..72,800&family=Commissioner:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root { --paper: #f0f1ee; --ink: #1b2a47; --soft: #4a5872; --line: #b3162a; --water: #3d6fa8; --rule: #d4d8de; }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #16213a; --ink: #eef0f4; --soft: #b7c0d2; --line: #ef5a5f; --water: #7fa6d6; --rule: #2c3a57; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 Commissioner, system-ui, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 56px 24px 40px; }
+  .mark { font-family: "Big Shoulders", sans-serif; font-weight: 800; font-size: 56px; letter-spacing: .02em; line-height: 1; margin: 0; }
+  .plaque { display: inline-block; margin: 14px 0 28px; padding: 4px 12px; border: 2px solid var(--line); color: var(--line);
+            font-family: "Big Shoulders", sans-serif; font-weight: 600; font-size: 18px; letter-spacing: .08em; text-transform: uppercase; }
+  .redline { height: 3px; background: var(--line); margin: 0 0 32px; }
+  h2 { font-family: "Big Shoulders", sans-serif; font-weight: 800; font-size: 30px; margin: 40px 0 10px; }
+  p { margin: 0 0 14px; }
+  .lede { font-size: 20px; }
+  .muted { color: var(--soft); }
+  .video { position: relative; aspect-ratio: 16 / 9; margin: 8px 0 6px; background: #000; }
+  .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  figure { margin: 0; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .grid img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); }
+  figcaption { font-size: 14px; color: var(--soft); margin-top: 6px; }
+  ul.links { list-style: none; padding: 0; margin: 0; }
+  ul.links li { padding: 10px 0; border-top: 1px solid var(--rule); }
+  ul.links li:last-child { border-bottom: 1px solid var(--rule); }
+  a { color: var(--water); text-underline-offset: 3px; }
+  footer { max-width: 860px; margin: 0 auto; padding: 24px 24px 48px; font-size: 14px; color: var(--soft); }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } .mark { font-size: 44px; } main { padding-top: 36px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="mark">Watermark</h1>
+  <div class="plaque">Demo retired, December 2026</div>
+  <div class="redline" aria-hidden="true"></div>
+
+  <p class="lede">Thanks for stopping by. The live demo that used to run at this address has been switched off now that the hackathon is over, so nothing here is running anymore. The video, the images and the full source code are all still available below.</p>
+
+  <p>Watermark was my entry to the Ring track of <em>Build, Ship, Shape: Amazon Developer Hackathon</em> (October 2026). When a Ring flood sensor fires, a Ring camera that already sees the room is told to record, and the homeowner gets one evidence pack for the insurer: a timeline, frames with Ring's own timestamps, device health, a list of every gap the record cannot vouch for, and a map against the questions an adjuster actually asks. It never names a cause.</p>
+
+  <p class="muted">I built it after my condo flooded twice in seven months. The only thing that settled what kind of water it was the second time was two phone videos I happened to take because I was home.</p>
+
+  <h2>Watch the demo</h2>
+  <div class="video">
+    <iframe referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube-nocookie.com/embed/Ag496FBNvoE" title="Watermark demo video" loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+  </div>
+  <p class="muted">2 minutes 45 seconds. <a href="https://www.youtube.com/watch?v=Ag496FBNvoE">Open on YouTube</a>.</p>
+
+  <h2>What it made</h2>
+  <div class="grid">
+    <figure><img src="img/3-ablation.jpg" width="1500" height="1000" alt="Ring alerted the phone, but the camera's history shows no recording while water sat in view."><figcaption>Without it: Ring alerted my phone, and my camera recorded nothing while water sat in view.</figcaption></figure>
+    <figure><img src="img/4-incident.jpg" width="1500" height="1000" alt="One incident page with Ring frames and timestamps." loading="lazy"><figcaption>One incident: Ring's own frames and times, the first 6.9 s after the sensor.</figcaption></figure>
+    <figure><img src="img/5-frames.jpg" width="1500" height="1000" alt="Frames from a Ring live session, each with Ring's own time burned in." loading="lazy"><figcaption>Every frame comes from a Ring live session, with Ring's own time burned in.</figcaption></figure>
+    <figure><img src="img/6-pack.jpg" width="1500" height="1000" alt="The printable evidence pack." loading="lazy"><figcaption>The evidence pack a homeowner hands the insurer.</figcaption></figure>
+  </div>
+
+  <h2>Keep exploring</h2>
+  <ul class="links">
+    <li><a href="https://github.com/JonathanSolvesProblems/watermark">Source code on GitHub</a>: runs on a laptop in mock mode with no Ring account, no AWS and no hardware.</li>
+    <li><a href="https://github.com/JonathanSolvesProblems/ringwire">ringwire</a>: the typed Python client for the Ring Partner API that Watermark is built on.</li>
+    <li><a href="https://jonathanandrei.com/blog/watermark-ring-flood-sensor-camera-evidence-pack">The write-up</a>: why I built it and what I measured.</li>
+    <li><a href="https://devpost.com/software/watermark-p8qt1h">The hackathon entry on Devpost</a></li>
+  </ul>
+</main>
+<footer>
+  Built by Jonathan Andrei after two floods in one year. More of what I build at <a href="https://jonathansolvesproblems.com">jonathansolvesproblems.com</a>.
+</footer>
+</body>
+</html>
