@@ -1,5 +1,12 @@
 # Watermark
 
+> **Archived, December 2026.** This was my entry to the Ring track of Build, Ship, Shape
+> (October 2026). The hosted demo is switched off and nothing in this project runs in the
+> cloud anymore. The [video](https://www.youtube.com/watch?v=Ag496FBNvoE) and the code are
+> here, and everything below still runs on a laptop in mock mode. If you put the web app on
+> a public address, update its dependencies first: the hosted copy ran Next.js 15.5.2, which
+> has a known remote-code-execution bug (fixed here in 15.5.29).
+
 **When a Ring sensor finds water, Watermark makes the camera record it and proves it to your insurer.**
 
 On June 20, 2026 the city sewer backed up into more than 60 units of my condo. Mine also came in
@@ -29,7 +36,7 @@ client it is built on is its own repo:
 
 **Demo video (2:45):** https://www.youtube.com/watch?v=Ag496FBNvoE
 
-**Live demo:** https://watermark.jonathansolvesproblems.com, a read-only replay of my recorded Ring Playground runs (real Ring frames with Ring's own timestamps).
+**Live demo (retired December 2026):** https://watermark.jonathansolvesproblems.com served a read-only replay of my recorded Ring Playground runs during judging. It now shows an archive page with the video and the gallery.
 
 ## What it measures
 
